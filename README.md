@@ -2,7 +2,7 @@
 
 **An agentic research, strategy-validation, portfolio-intelligence and risk-management workbench for traders.**
 
-> Status: early discovery and scaffold. This repository is not a live trading system and does not provide investment advice.
+> Status: early research and executable prototype. Not a live trading system; not investment advice.
 
 ## Product thesis
 
@@ -10,58 +10,79 @@ TradingOS aims to help traders move through a disciplined workflow:
 
 **Understand the market → formulate a hypothesis → validate it → size and monitor risk → review outcomes → improve the process.**
 
-The product thesis is that a trustworthy trading workbench may be more valuable than another opaque signal generator. It should make evidence, assumptions, uncertainty, costs and risk visible, while keeping consequential decisions under human control.
+The thesis is that a trustworthy, auditable workflow may be more valuable than another opaque signal generator. This remains a hypothesis to validate with customer evidence and willingness-to-pay tests.
 
-This is a hypothesis to validate with users and market evidence, not a proven market conclusion.
+## Initial discovery market
 
-## Initial target
+India-based self-directed traders are the initial research focus, with Nifty and Bank Nifty as candidate instruments. The architecture should not be permanently restricted to one geography or asset class.
 
-The initial discovery wedge is India-based self-directed traders, with Nifty and Bank Nifty as candidate instruments. The architecture should avoid hard-coding the product to one geography or asset class.
+Research baseline: [Market findings — 21 December 2026](docs/research-findings-2026-12-21.md).
 
-Candidate user groups:
-- Beginners who need instrument education and risk literacy.
-- Active retail traders who need repeatable workflows, journaling and discipline.
-- Advanced and systematic traders who need research, backtesting and portfolio diagnostics.
-- Professional teams that need reproducibility, controls and auditability.
+## Current prototype
 
-## Proposed MVP
+The repository now contains a small Python foundation:
 
-1. **Research workspace** — source-linked market notes, event context and hypothesis tracking.
-2. **Strategy lab** — explicit strategy definitions, historical tests and out-of-sample evaluation.
-3. **Risk workbench** — exposure, drawdown, concentration, scenario and limit monitoring.
-4. **Trading journal** — planned-versus-actual review and behavioural/process analytics.
-5. **Agent orchestration** — bounded agents that prepare analyses and recommendations with citations and confidence labels.
-6. **Human approval** — no autonomous live order placement in the initial release.
+- Deterministic risk helpers: position sizing, max drawdown and gross exposure.
+- A close-signal / next-open-fill backtest reference engine with explicit fees and slippage.
+- An append-only JSONL decision journal.
+- Unit tests for the initial risk and backtest behaviours.
+
+This is a foundation for research and testing, not a production backtester. It does not model options Greeks, margin, corporate actions, market impact, partial fills, exchange microstructure or broker-specific order rules.
+
+## Quick start
+
+Requires Python 3.11 or newer.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+pytest
+```
+
+On Windows PowerShell, activate with:
+
+```powershell
+.venv\\Scripts\\Activate.ps1
+```
+
+## Proposed MVP workflow
+
+1. Create a falsifiable trading hypothesis with entry, exit and invalidation rules.
+2. Attach source URLs, timestamps and market-data provenance.
+3. Run reproducible historical tests with costs and out-of-sample evaluation.
+4. Calculate risk and exposure using deterministic code.
+5. Record planned versus actual decisions and review outcomes.
+6. Use bounded AI agents to organise evidence, explain results and challenge assumptions.
 
 ## Non-negotiable design principles
 
 - Deterministic risk controls are independent of language-model output.
-- No live trading by default; paper trading and simulated data first.
+- Simulation and paper trading first; no autonomous live order placement in the MVP.
 - No guaranteed returns, profit claims or fabricated backtest performance.
-- Every research claim should carry a source, timestamp and limitations.
-- Backtests must account for fees, slippage, survivorship/look-ahead bias and data quality.
-- Agents must expose assumptions, uncertainty and tool outputs.
+- Research claims carry sources, timestamps and limitations.
+- Backtests account for fees, slippage, data quality and look-ahead/selection bias.
+- Agents expose assumptions, uncertainty and tool outputs.
 - Secrets and broker credentials must never be committed.
 
 ## Repository map
 
-- `docs/market-research.md` — discovery questions and evidence register.
-- `docs/problem-opportunity-map.md` — user problems and candidate workflows.
-- `docs/product-requirements.md` — initial product requirements.
-- `docs/architecture.md` — proposed system boundaries.
-- `docs/validation-plan.md` — customer and technical validation plan.
+- `docs/research-findings-2026-12-21.md` — evidence-led market and competitor baseline.
+- `docs/validation-interview-guide.md` — customer discovery protocol.
+- `docs/product-requirements.md` — initial MVP requirements.
+- `docs/architecture.md` — system boundaries.
 - `docs/roadmap.md` — staged delivery plan.
+- `src/tradingos/` — Python domain foundation.
+- `tests/` — initial automated tests.
 
-Implementation will be added after the MVP scope and data contracts are validated.
+## Development status and next gates
 
-## Development status
-
-This is a starter baseline, not a production-ready product. See the docs for hypotheses, open questions and validation gates.
+The code is an initial scaffold. Before calling it reliable, run the test suite in CI, add data validation and backtest-bias checks, and test against independently verified fixtures. Before choosing a commercial wedge, conduct interviews and pricing validation across trader segments.
 
 ## Safety
 
-Trading involves risk, including the possibility of losing all capital committed. TradingOS is intended as decision-support and research software. It must not imply that model-generated outputs are reliable trading signals. Users remain responsible for decisions and regulatory obligations.
+Trading involves risk, including the possibility of losing all capital committed. TradingOS is intended as decision-support and research software. Model-generated outputs are not reliable trading signals by default. Users remain responsible for decisions and applicable obligations.
 
 ## License
 
-To be confirmed after reviewing dependencies, data-source terms and the intended commercial model. Do not assume that all datasets, APIs or third-party components permit commercial redistribution.
+The repository license must be confirmed before public distribution or accepting outside contributions. Check every dependency, dataset and API's terms separately.
