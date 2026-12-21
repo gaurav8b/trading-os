@@ -7,7 +7,7 @@ def test_position_size_rounds_down_to_whole_lots():
     assert position_size(
         equity=100_000, risk_fraction=0.01, entry_price=200,
         stop_price=190, lot_size=25
-    ) == 75
+    ) == 100
 
 
 def test_position_size_returns_zero_when_budget_too_small():
